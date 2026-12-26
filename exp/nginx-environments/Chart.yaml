@@ -1,0 +1,7 @@
+apiVersion: v2
+name: ngnix-environments
+description: NGNIX Helm Chart for multiple environments
+type: application
+version: 1.0.0
+appVersion: "1.27"
+

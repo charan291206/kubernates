@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mtls-server
+  namespace: mtls-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mtls-server
+  template:
+    metadata:
+      labels:
+        app: mtls-server
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 8443
+          volumeMounts:
+            - name: certs
+              mountPath: /etc/mtls
+              readOnly: true
+            - name: config
+              mountPath: /etc/nginx/conf.d
+              readOnly: true
+      volumes:
+        - name: certs
+          secret:
+            secretName: server-mtls
+        - name: config
+          configMap:
+            name: nginx-mtls-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: server-service
+  namespace: mtls-lab
+spec:
+  selector:
+    app: mtls-server
+  ports:
+    - port: 8443
+      targetPort: 8443
