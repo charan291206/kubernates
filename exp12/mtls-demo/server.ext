@@ -1,0 +1,2 @@
+subjectAltName=DNS:server-service.mtls-lab.svc.cluster.local,DNS:server-service
+extendedKeyUsage=serverAuth
